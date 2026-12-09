@@ -1,3 +1,4 @@
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyRKFoKmPg44DvZkU6lm7ugDz0vOitehPOY5fwZxIIC7dfctgBgYSL00dk38dabLO-g/exec';
 const form = document.querySelector("main form");
 const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("email");
@@ -6,6 +7,8 @@ const subjectInput = document.getElementById("subject");
 const messageInput = document.getElementById("message");
 const messageError = document.getElementById("message-error");
 const consentInput = document.getElementById("consent");
+const websiteInput = form.querySelector('input[name="website"]');
+const submitButton = form.querySelector('button[type="submit"]');
 const confirmation = document.getElementById("confirmation");
 
 function showFieldError(field, errorElement, message, invalidFields) {
@@ -19,14 +22,6 @@ function showFieldError(field, errorElement, message, invalidFields) {
   } else {
     field.removeAttribute("aria-invalid");
   }
-}
-
-function addConfirmationRow(list, label, value) {
-  const term = document.createElement("dt");
-  const description = document.createElement("dd");
-  term.textContent = label;
-  description.textContent = value;
-  list.append(term, description);
 }
 
 function getEmailError() {
@@ -68,14 +63,19 @@ function updateMessageError() {
 
 messageInput.addEventListener("input", updateMessageError);
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const invalidFields = [];
   const name = nameInput.value.trim();
   const email = emailInput.value.trim();
   const message = messageInput.value;
-  const allowedSubjects = ["reservation", "question", "other"];
+  const allowedSubjects = [
+    "観光・旅行について",
+    "掲載情報について",
+    "ご意見・ご要望",
+    "その他"
+  ];
   const subjectIsValid = allowedSubjects.includes(subjectInput.value);
 
   showFieldError(
@@ -119,14 +119,36 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  const heading = document.createElement("h2");
-  const details = document.createElement("dl");
-  heading.textContent = "入力内容の確認";
-  addConfirmationRow(details, "お名前", nameInput.value);
-  addConfirmationRow(details, "メールアドレス", emailInput.value);
-  addConfirmationRow(details, "ご用件", subjectInput.options[subjectInput.selectedIndex].textContent);
-  addConfirmationRow(details, "お問い合わせの内容", messageInput.value);
-  addConfirmationRow(details, "同意", "同意する");
-  confirmation.append(heading, details);
-  confirmation.hidden = false;
+  const data = {
+    name,
+    email,
+    kind: subjectInput.value,
+    message,
+    agree: consentInput.checked,
+    website: websiteInput.value
+  };
+  const originalButtonText = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = "送信しています…";
+
+  try {
+    const response = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    confirmation.textContent = result.ok
+      ? "送信しました"
+      : result.error;
+    confirmation.hidden = false;
+  } catch {
+    confirmation.textContent = "通信に失敗しました。時間をおいて、もう一度お試しください。";
+    confirmation.hidden = false;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+  }
 });

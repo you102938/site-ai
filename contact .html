@@ -15,11 +15,11 @@
         <input type="checkbox" id="menu-check" class="menu-check">
         <label for="menu-check" class="menu-btn">☰ メニュー</label>
         <ul>
-          <li><a href="index.html">ホーム</a></li>
+          <li><a href="index.html">トップ</a></li>
           <li><a href="index.html#features">沖縄の魅力</a></li>
           <li><a href="index.html#about">季節の楽しみ方</a></li>
-          <li><a href="index.html#access">旅行プラン</a></li>
-          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="plan.html">旅行プラン</a></li>
+          <li><a href="contact.html" aria-current="page">お問い合わせ</a></li>
         </ul>
       </nav>
     </div>
@@ -43,9 +43,10 @@
           <p>
             <label for="subject">ご用件</label>
             <select id="subject" name="subject" autocomplete="off" aria-describedby="subject-error">
-              <option value="reservation">席の予約</option>
-              <option value="question">お店への質問</option>
-              <option value="other">その他</option>
+              <option value="観光・旅行について">観光・旅行について</option>
+              <option value="掲載情報について">掲載情報について</option>
+              <option value="ご意見・ご要望">ご意見・ご要望</option>
+              <option value="その他">その他</option>
             </select>
             <span class="field-error" id="subject-error" aria-live="polite"></span>
           </p>
@@ -60,6 +61,9 @@
             <br>
             <span class="field-error" id="consent-error" aria-live="polite"></span>
           </p>
+          <div class="honeypot" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
           <button type="submit">送信</button>
         </form>
         <section id="confirmation" aria-live="polite" hidden></section>

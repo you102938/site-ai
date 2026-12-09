@@ -32,8 +32,8 @@ body {
   /* ★font-size、line-height（行の間隔）も、ここで決める */
     font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   font-size: 1rem
-  line-height: 1.8
-  color: var(--text);
+  line-height； 1.8
+  color； var(--text);
   background-color: var(--base);
 }
 
@@ -213,6 +213,14 @@ main form .field-error {
 
 main form .field-error:empty {
   display: none;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 main form label {
