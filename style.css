@@ -33,7 +33,7 @@ body {
     font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   font-size: 1rem
   line-height； 1.8
-  color； var(--text);
+  color；var(--text);
   background-color: var(--base);
 }
 
@@ -298,10 +298,67 @@ main form button:focus-visible {
   outline-offset: var(--s1);
 }
 
+.privacy-notice {
+  margin-bottom: var(--s3);
+  padding: var(--s2);
+  border-left: 4px solid var(--main);
+  background-color: var(--base);
+}
+
+.privacy-notice p + p {
+  margin-top: var(--s1);
+}
+
+#confirmation {
+  max-width: 42rem;
+  margin: var(--s3) auto 0;
+  padding: var(--s2) var(--s3);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+#confirmation.success {
+  background-color: var(--base-sub);
+  color: var(--main);
+}
+
+#confirmation.error {
+  background-color: var(--base);
+  color: var(--form-error);
+  border: 2px solid var(--form-error);
+}
+
 @media (max-width: 375px) {
   main form {
     padding: var(--s2);
   }
+}
+
+.breadcrumb {
+  margin-bottom: var(--s2);
+  font-size: 0.9rem;
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb li + li::before {
+  content: "›";
+  margin: 0 var(--s1);
+  color: var(--text);
+}
+
+.breadcrumb a {
+  color: var(--main);
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--text);
 }
 
 .google-form {
