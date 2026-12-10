@@ -370,6 +370,25 @@ main form button:focus-visible {
   border: 0;
 }
 
+.back-to-top {
+  position: fixed;
+  right: var(--s2);
+  bottom: var(--s2);
+  z-index: 10;
+  padding: var(--s1) var(--s2);
+  border-radius: 999px;
+  background-color: var(--main);
+  color: var(--base);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 20%);
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background-color: var(--text);
+}
+
 @media (max-width: 700px) {
   .google-form {
     height: 900px;

@@ -199,6 +199,12 @@ form.addEventListener("submit", async (event) => {
     }
 
     form.reset();
+    form.querySelectorAll("[aria-invalid]").forEach((field) => {
+      field.removeAttribute("aria-invalid");
+    });
+    form.querySelectorAll(".field-error").forEach((error) => {
+      error.textContent = "";
+    });
     showConfirmation("送信しました。お問い合わせありがとうございます。", "success");
 
     submitButton.textContent = "送信済み";
