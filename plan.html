@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>旅行プラン｜okinawaの沼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Kaisei+Tokumin&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Kaisei+Tokumin&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Kaisei+Tokumin&amp;display=swap"></noscript>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,27 +45,95 @@
             <h3>初めての沖縄！王道満喫旅</h3>
             <p class="plan-area">沖縄全土</p>
             <ol class="plan-days">
-              <li><span class="plan-day">1日目</span><span>那覇空港 → 国際通り → 牧港A&amp;W → アメリカンビレッジ</span></li>
-              <li><span class="plan-day">2日目</span><span>美ら海水族館 → フクギ並木 → 古宇利島 → キンタコ</span></li>
-              <li><span class="plan-day">3日目</span><span>ステーキ → ウミカジテラス → 那覇空港</span></li>
+              <li>
+                <span class="plan-day">1日目</span>
+                <div class="plan-route">
+                  <span class="plan-stop">那覇空港</span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">国際通り</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">牧港A&amp;W</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">アメリカンビレッジ</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="plan-day">2日目</span>
+                <div class="plan-route">
+                  <span class="plan-stop">美ら海水族館</span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">フクギ並木</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">古宇利島</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">キンタコ</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="plan-day">3日目</span>
+                <div class="plan-route">
+                  <span class="plan-stop">ステーキ</span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">ウミカジテラス</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">那覇空港</span></span>
+                </div>
+              </li>
             </ol>
           </article>
           <article class="plan-card">
             <h3>絶景とグルメを楽しむ旅</h3>
             <p class="plan-area">中南部編</p>
             <ol class="plan-days">
-              <li><span class="plan-day">1日目</span><span>那覇空港 → 牧港A&amp;W → ブルーシール牧港 → アメリカンビレッジ</span></li>
-              <li><span class="plan-day">2日目</span><span>沖縄ワールド → 奥武島 → ニライカナイ橋 → キンタコ</span></li>
-              <li><span class="plan-day">3日目</span><span>国際通り → ウミカジテラス → 那覇空港</span></li>
+              <li>
+                <span class="plan-day">1日目</span>
+                <div class="plan-route">
+                  <span class="plan-stop">那覇空港</span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">牧港A&amp;W</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">ブルーシール牧港</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">アメリカンビレッジ</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="plan-day">2日目</span>
+                <div class="plan-route">
+                  <span class="plan-stop">沖縄ワールド</span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">奥武島</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">ニライカナイ橋</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">キンタコ</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="plan-day">3日目</span>
+                <div class="plan-route">
+                  <span class="plan-stop">国際通り</span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">ウミカジテラス</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">那覇空港</span></span>
+                </div>
+              </li>
             </ol>
           </article>
           <article class="plan-card">
             <h3>車がなくても楽しめる沖縄旅</h3>
             <p class="plan-area">モノレール・バス</p>
             <ol class="plan-days">
-              <li><span class="plan-day">1日目</span><span>那覇空港 → 首里城 → ステーキ</span></li>
-              <li><span class="plan-day">2日目</span><span>レザー体験 → 国際通り → 牧志公設市場 → A&amp;W → ブルーシール</span></li>
-              <li><span class="plan-day">3日目</span><span>ウミカジテラス → 那覇空港</span></li>
+              <li>
+                <span class="plan-day">1日目</span>
+                <div class="plan-route">
+                  <span class="plan-stop">那覇空港</span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">首里城</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">ステーキ</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="plan-day">2日目</span>
+                <div class="plan-route">
+                  <span class="plan-stop">レザー体験</span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">国際通り</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">牧志公設市場</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">A&amp;W</span></span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">ブルーシール</span></span>
+                </div>
+              </li>
+              <li>
+                <span class="plan-day">3日目</span>
+                <div class="plan-route">
+                  <span class="plan-stop">ウミカジテラス</span>
+                  <span class="plan-step"><span class="plan-arrow" aria-hidden="true">→</span><span class="plan-stop">那覇空港</span></span>
+                </div>
+              </li>
             </ol>
           </article>
         </div>
