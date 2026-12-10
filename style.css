@@ -103,6 +103,7 @@ h3{
 .story .photo { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
 
 .plan-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s3); margin-bottom: var(--s3); }
+.plan-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0 0 var(--s3); padding: 0; list-style: none; font-size: .9rem; }
 .plan-card { background-color: var(--base-sub); border-radius: 8px; padding: var(--s3); }
 .plan-card h3 { color: var(--main); font-size: 1.2rem; line-height: 1.4; margin-bottom: var(--s1); }
 .plan-area { display: inline-block; padding: .25rem .75rem; margin-bottom: var(--s2); border-radius: 999px; background-color: var(--base); font-size: .9rem; font-weight: 700; }
@@ -111,10 +112,12 @@ h3{
 .plan-day { display: inline-flex; min-height: 2rem; align-items: center; justify-content: center; padding: .25rem .5rem; border-radius: 999px; background-color: var(--base); color: var(--main); font-weight: 700; white-space: nowrap; }
 .plan-route { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: .35rem .45rem; }
 .plan-stop { white-space: nowrap; }
+.plan-icon { margin-right: .25em; }
 .plan-step { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
 .plan-arrow { color: var(--main); font-size: 1.2em; font-weight: 700; line-height: 1; }
 
 footer { background-color: var(--text); color: var(--base); font-size: .85rem; padding-top: var(--s3); padding-bottom: var(--s3); }
+.photo-credit { margin-top: .35rem; color: var(--base-sub); font-size: .75rem; }
 
 /* ---- 7. スマホ：1列に（★自分のページに合わせて、確かめる・直す） ---- */
 @media (max-width: 700px) {
