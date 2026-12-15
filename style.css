@@ -218,13 +218,119 @@ footer { background-color: var(--text); color: var(--base); font-size: .85rem; p
   color: var(--text);
 }
 
-.google-form {
+:root {
+  --form-error: #b42318;
+}
+
+main form {
+  max-width: 42rem;
+  margin: var(--s3) auto 0;
+  padding: var(--s3);
+  background-color: var(--base-sub);
+  border-radius: 8px;
+}
+
+main form > p {
+  margin-bottom: var(--s3);
+}
+
+main form .field-error {
+  display: block;
+  margin-top: var(--s1);
+  color: var(--form-error);
+}
+
+main form .field-error:empty {
+  display: none;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+main form label {
+  display: block;
+  margin-bottom: var(--s1);
+  color: var(--text);
+  font-weight: 700;
+}
+
+main form input:not([type="checkbox"]),
+main form select,
+main form textarea {
   display: block;
   width: 100%;
-  max-width: 640px;
-  height: 838px;
-  margin: var(--s3) auto 0;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--s1) var(--s2);
+  border: 2px solid var(--text);
+  border-radius: 6px;
+  background-color: var(--base);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+main form textarea {
+  min-height: 12rem;
+  resize: vertical;
+}
+
+main form input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--main);
+  vertical-align: middle;
+}
+
+main form input[type="checkbox"] + label {
+  display: inline;
+  margin-left: var(--s1);
+}
+
+main form input:focus-visible,
+main form select:focus-visible,
+main form textarea:focus-visible {
+  border-color: var(--main);
+  outline: 3px solid var(--main);
+  outline-offset: var(--s1);
+}
+
+main form input:not([type="checkbox"])[aria-invalid="true"],
+main form select[aria-invalid="true"],
+main form textarea[aria-invalid="true"] {
+  border-color: var(--form-error);
+}
+
+main form input[type="checkbox"][aria-invalid="true"] {
+  accent-color: var(--form-error);
+}
+
+main form button {
+  padding: var(--s1) var(--s3);
   border: 0;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+main form button:focus-visible {
+  outline: 3px solid var(--main);
+  outline-offset: var(--s1);
+}
+
+@media (max-width: 375px) {
+  main form {
+    padding: var(--s2);
+  }
 }
 
 html {
@@ -251,10 +357,6 @@ html {
 }
 
 @media (max-width: 700px) {
-  .google-form {
-    height: 900px;
-  }
-
   .back-to-top {
     display: none;
   }
