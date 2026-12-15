@@ -117,6 +117,7 @@ h3{
 .plan-arrow { color: var(--main); font-size: 1.2em; font-weight: 700; line-height: 1; }
 
 .gourmet {
+  margin-top: var(--s4);
   margin-bottom: var(--s3);
 }
 
@@ -157,6 +158,8 @@ h3{
 }
 
 .gourmet-location {
+  display: flex;
+  align-items: center;
   min-height: 4.2rem;
   margin: 0 0 var(--s2);
   padding: .6rem .75rem;
@@ -255,6 +258,7 @@ footer { background-color: var(--text); color: var(--base); font-size: .85rem; p
   .gourmet-grid { grid-template-columns: 1fr; }
   .gourmet-card { padding: var(--s2); }
   .plan-actions { align-items: stretch; flex-direction: column; }
+  .plan-actions .plan-top-link { display: none; }
   /* ★メニューが、スマホで、窮屈なときは、ここで直す */
 }
 
