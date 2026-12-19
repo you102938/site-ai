@@ -50,14 +50,14 @@ img {
 /* ★見出しだけ、別のフォントにするなら、ここ */
 /* h1, h2, h3, .logo { font-family: ...; } */
 h1{
-  font-size: 2.5rem !important;
+  font-size: 2.7rem !important;
   line-height: 1.2;
   font-family: "Kaisei Tokumin", serif;
   font-weight: 550;
   font-style: normal;
 }
 h2{
-  font-size: 1.7em !important;
+  font-size: 2em !important;
   line-height: 1.2;
   font-family: "Kaisei Decol", serif;
   font-weight: 400;
@@ -151,6 +151,10 @@ h3{
   font-size: 1.05rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.gourmet-name-nowrap {
+  white-space: nowrap;
 }
 
 .gourmet-card p {
@@ -497,6 +501,7 @@ html {
 }
 
 .card,
+.gourmet-card,
 .btn,
 .menu-btn,
 .back-to-top {
@@ -505,6 +510,8 @@ html {
 
 .card:hover,
 .card:focus-visible,
+.gourmet-card:hover,
+.gourmet-card:focus-visible,
 .btn:hover,
 .btn:focus-visible,
 .menu-btn:hover,
@@ -521,6 +528,7 @@ html {
   }
 
   .card,
+  .gourmet-card,
   .btn,
   .menu-btn,
   .back-to-top {
@@ -529,6 +537,8 @@ html {
 
   .card:hover,
   .card:focus-visible,
+  .gourmet-card:hover,
+  .gourmet-card:focus-visible,
   .btn:hover,
   .btn:focus-visible,
   .menu-btn:hover,
